@@ -102,3 +102,99 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .contact-panel { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; }
 }
+
+/* Warm paper, ink blue and terracotta. */
+:root {
+  --bg: #f1ece3;
+  --surface: #fffbf5;
+  --ink: #19263c;
+  --muted: #4e5766;
+  --line: #cfc4b5;
+  --accent: #8b3d2d;
+  --tint: #e9ddd0;
+}
+
+.site-header { background: var(--surface); }
+.hero { align-items: stretch; gap: 1rem; padding-block: clamp(1.4rem, 4vw, 3.5rem); }
+.hero-copy, .feature { border-radius: .9rem; padding: clamp(1.3rem, 5vw, 3rem); }
+.hero-copy { background: var(--ink); color: var(--surface); }
+.hero h1 { max-width: 10ch; font-size: clamp(3rem, 9vw, 6.75rem); }
+.hero-copy .intro, .hero-copy .meta { color: #e3dacf; }
+.hero-copy .button:not(.secondary) { background: #f1ba96; border-color: #f1ba96; color: var(--ink); }
+.feature { align-content: center; border-color: var(--line); gap: 1rem; }
+.feature strong { font-size: clamp(1.55rem, 3vw, 2.25rem); }
+.profile-section, .projects { border-top-color: var(--line); }
+.section-head { align-items: center; }
+.skill-card { border-radius: .9rem; border-left: 3px solid var(--accent); }
+.card h3 a:focus-visible { outline-offset: 3px; }
+.carousel-controls, .carousel-buttons { display: flex; align-items: center; gap: .65rem; }
+.carousel-controls { justify-content: space-between; flex-wrap: wrap; margin-top: 1.4rem; }
+.carousel-controls p, .preview-note { margin: 0; color: var(--muted); font-size: .85rem; }
+.carousel-buttons span { min-width: 4.7rem; text-align: center; font: .78rem var(--mono); }
+.carousel-buttons button {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.carousel-buttons button:hover:not(:disabled) { background: var(--tint); }
+.carousel-buttons button:disabled { opacity: .45; cursor: default; }
+.carousel {
+  --card-width: min(32rem, 88%);
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  cursor: grab;
+  padding: 1rem .25rem;
+}
+.carousel::before, .carousel::after {
+  content: "";
+  flex: 0 0 max(0px, calc((100% - var(--card-width)) / 2 - 1rem));
+}
+.carousel.is-dragging { cursor: grabbing; user-select: none; scroll-snap-type: none; }
+.carousel.is-dragging a { cursor: grabbing; }
+.carousel > .card {
+  flex: 0 0 var(--card-width);
+  scroll-snap-align: center;
+  min-width: 0;
+  border-radius: .9rem;
+}
+.carousel > .card.is-current { border-color: var(--accent); box-shadow: 0 5px 18px #5230221c; }
+.carousel .card-links { margin-top: auto; }
+.carousel .tags { margin-bottom: 1rem; }
+.carousel .project-media {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--line);
+}
+.carousel .project-media::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  aspect-ratio: 9 / 8;
+  background: var(--tint) url('./portadas-proyectos.png') var(--x, 0%) var(--y, 0%) / 400% 300% no-repeat;
+}
+.preview-2, .preview-6, .preview-10 { --x: 33.3333%; }
+.preview-3, .preview-7, .preview-11 { --x: 66.6667%; }
+.preview-4, .preview-8 { --x: 100%; }
+.preview-5, .preview-6, .preview-7, .preview-8 { --y: 50%; }
+.preview-9, .preview-10, .preview-11 { --y: 100%; }
+.preview-note { margin-top: .45rem; }
+
+@media (min-width: 60rem) {
+  .hero { gap: 1rem; }
+  .carousel { --card-width: min(31rem, 55%); }
+}
