@@ -4,13 +4,28 @@
 <title>Bryan Grogan | Portafolio</title><link rel="stylesheet" href="estilos.css"></head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header"><div class="shell nav"><a class="brand" href="./" aria-label="Inicio, Bryan Grogan"><span class="monogram" aria-hidden="true">BG</span> Bryan Grogan</a>
-<nav aria-label="Navegación principal"><a href="./#proyectos">Proyectos</a><a href="https://github.com/BryanGrogan24">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<nav aria-label="Navegación principal"><a href="./#sobre-mi">Sobre mí</a><a href="./#habilidades">Habilidades</a><a href="./#proyectos">Proyectos</a><a href="./#contacto">Contacto</a></nav></div></header>
 <main id="contenido"><div class="shell"><section class="hero" aria-labelledby="titulo">
 <div class="hero-copy"><p class="eyebrow"><span></span> Portafolio de desarrollo</p><h1 id="titulo">Bryan<br><em>Grogan.</em></h1>
-<p class="intro">Desarrollo videojuegos en Unity, aplicaciones para Android y proyectos web. Aquí reúno mis proyectos y prácticas de programación.</p>
+<p class="intro">Desarrollo videojuegos en Unity, aplicaciones para Android y proyectos web.</p>
 <a class="button" href="#proyectos">Explorar proyectos <span aria-hidden="true">↓</span></a></div>
 <a class="feature" href="circuito-arcade.html" aria-label="Ver proyecto destacado, Circuito arcade 3D"><div class="art race" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="feature-caption"><div><span>Proyecto destacado · Unity</span><strong>Circuito arcade 3D</strong></div><i aria-hidden="true">↗</i></div></a>
-</section><section id="proyectos" class="projects" aria-labelledby="titulo-proyectos"><div class="section-head"><h2 id="titulo-proyectos">Proyectos</h2><p id="resultados" role="status">8 proyectos</p></div>
+</section>
+<section id="sobre-mi" class="profile-section about" aria-labelledby="titulo-sobre-mi">
+<h2 id="titulo-sobre-mi">Sobre mí</h2><div class="about-copy">
+<p>Soy Bryan Grogan. En las prácticas de programación he trabajado con C++, Python y Prolog. En Unity he creado prototipos con mecánicas muy distintas, desde un nivel de plataformas hasta un circuito de carreras en 3D.</p>
+<p>También he desarrollado una app de Android con almacenamiento local y una aplicación web que ayuda a registrar valoraciones geriátricas en fisioterapia.</p>
+</div></section>
+<section id="habilidades" class="profile-section" aria-labelledby="titulo-habilidades">
+<div class="section-head"><h2 id="titulo-habilidades">Habilidades</h2></div><div class="skills-grid"><article class="skill-card"><h3>Desarrollo web</h3><p>Formularios, paneles de usuario, autenticación e informes imprimibles.</p><ul class="tags" aria-label="Tecnologías"><li>React</li><li>TypeScript</li><li>Vinext</li><li>Tailwind CSS</li><li>Laravel</li><li>PHP</li><li>Blade</li><li>Supabase</li><li>PostgreSQL</li><li>Cloudflare Pages</li></ul>
+<ul class="skill-links" aria-label="Proyectos de Desarrollo web"><li><a href="valoracion-geriatrica.html">VIG Clínico para Fisioterapia <span aria-hidden="true">→</span></a></li><li><a href="autenticacion-laravel.html">Autenticación con Laravel <span aria-hidden="true">→</span></a></li></ul></article>
+<article class="skill-card"><h3>Videojuegos 2D y 3D</h3><p>Prototipos, controles de conducción, colisiones y mecánicas de plataformas.</p><ul class="tags" aria-label="Tecnologías"><li>Unity</li><li>C#</li></ul>
+<ul class="skill-links" aria-label="Proyectos de Videojuegos 2D y 3D"><li><a href="circuito-arcade.html">Circuito arcade 3D <span aria-hidden="true">→</span></a></li><li><a href="valle-del-ocaso.html">Valle del Ocaso <span aria-hidden="true">→</span></a></li><li><a href="practica-unity.html">Lenguajes de Programación en Unity <span aria-hidden="true">→</span></a></li></ul></article>
+<article class="skill-card"><h3>Desarrollo móvil</h3><p>Pantallas para Android, listados y persistencia local.</p><ul class="tags" aria-label="Tecnologías"><li>Android Studio</li><li>Java</li><li>XML</li><li>SQLite</li></ul>
+<ul class="skill-links" aria-label="Proyectos de Desarrollo móvil"><li><a href="primera-app-android.html">Primera app Android <span aria-hidden="true">→</span></a></li></ul></article>
+<article class="skill-card"><h3>Fundamentos de programación</h3><p>Ejercicios en distintos lenguajes y prácticas de programación lógica.</p><ul class="tags" aria-label="Tecnologías"><li>C++</li><li>Python</li><li>Prolog</li></ul>
+<ul class="skill-links" aria-label="Proyectos de Fundamentos de programación"><li><a href="actividad-cpp-python.html">Actividad de C++ y Python <span aria-hidden="true">→</span></a></li><li><a href="ejercicios-prolog.html">Ejercicios con Prolog <span aria-hidden="true">→</span></a></li></ul></article></div></section>
+<section id="proyectos" class="projects" aria-labelledby="titulo-proyectos"><div class="section-head"><h2 id="titulo-proyectos">Proyectos</h2><p id="resultados" role="status">8 proyectos</p></div>
 <div class="controls" id="controles" hidden><div class="filters" role="group" aria-label="Filtrar por categoría">
 <button type="button" aria-pressed="true" data-filter="Todos">Todos</button><button type="button" aria-pressed="false" data-filter="Personales">Personales</button><button type="button" aria-pressed="false" data-filter="Académicos">Académicos</button><button type="button" aria-pressed="false" data-filter="Prácticas">Prácticas</button>
 </div><label class="search"><span class="sr-only">Buscar proyectos o tecnologías</span><input id="buscar" type="search" placeholder="Buscar proyectos…"></label></div>
@@ -45,5 +60,10 @@
 <article class="card" data-category="Académicos">
 <div class="art code" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="card-body"><p class="meta">Académicos <span>·</span> Fundamentos de programación</p>
 <h3><a href="actividad-cpp-python.html">Actividad de C++ y Python</a></h3><p>Tres ejercicios con versiones en C++ y Python, junto con archivos de práctica sobre compilación.</p><ul class="tags" aria-label="Tecnologías"><li>C++</li><li>Python</li></ul>
-<div class="card-links"><a href="actividad-cpp-python.html" aria-label="Ver ficha de Actividad de C++ y Python">Ver ficha <span aria-hidden="true">→</span></a><a href="https://github.com/BryanGrogan24/Actividad-en-clase-1-" aria-label="Ver código de Actividad de C++ y Python en GitHub">Código <span aria-hidden="true">↗</span></a></div></div></article></div><p id="vacio" class="empty" hidden>No hay proyectos que coincidan con tu búsqueda.</p></section></div><script src="filtros.js" defer></script></main>
+<div class="card-links"><a href="actividad-cpp-python.html" aria-label="Ver ficha de Actividad de C++ y Python">Ver ficha <span aria-hidden="true">→</span></a><a href="https://github.com/BryanGrogan24/Actividad-en-clase-1-" aria-label="Ver código de Actividad de C++ y Python en GitHub">Código <span aria-hidden="true">↗</span></a></div></div></article></div><p id="vacio" class="empty" hidden>No hay proyectos que coincidan con tu búsqueda.</p></section>
+<section id="contacto" class="profile-section contact-section" aria-labelledby="titulo-contacto"><div class="contact-panel">
+<div><h2 id="titulo-contacto">Contacto</h2><p>Si quieres conversar sobre un proyecto o proponer una colaboración, puedes escribirme en GitHub.</p></div>
+<div class="contact-actions"><a class="button" href="https://github.com/BryanGrogan24/bryangrogan24.github.io/issues/new?title=Contacto%20desde%20el%20portafolio" aria-describedby="contacto-nota">Escribirme en GitHub <span aria-hidden="true">↗</span></a>
+<p id="contacto-nota">El mensaje se publicará como un issue visible para todos.</p></div>
+</div></section></div><script src="filtros.js" defer></script></main>
 <footer><div class="shell footer"><span>Bryan Grogan · Portafolio</span><a href="https://github.com/BryanGrogan24">@BryanGrogan24 <span aria-hidden="true">↗</span></a></div></footer></body></html>
