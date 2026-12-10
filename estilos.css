@@ -56,6 +56,7 @@ h1,h2,h3{line-height:1.06;letter-spacing:-.055em;margin:0}
 .tags li{color:#e2e3e9;font:.7rem var(--mono);background:#2a2d35;border:1px solid #3b3e49;border-radius:5px;padding:.3rem .45rem}
 .card-links{display:flex;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--line);margin-top:1rem;padding-top:.7rem;font-size:.85rem;font-weight:650}
 .card-links a:first-child,.back{color:var(--lime)}
+.visibility{color:var(--muted);font-size:.85rem;font-weight:550}
 .empty{padding:1.5rem;border:1px solid var(--line);border-radius:8px;color:var(--muted)}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.87rem}
 .detail{padding:2.6rem 0 4rem}
