@@ -143,6 +143,8 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
 .carousel-buttons button:hover:not(:disabled) { background: var(--tint); }
 .carousel-buttons button:disabled { opacity: .45; cursor: default; }
 .carousel {
+  position: relative;
+  isolation: isolate;
   --card-width: min(32rem, 88%);
   display: flex;
   align-items: stretch;
@@ -163,10 +165,13 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
 .carousel.is-dragging { cursor: grabbing; user-select: none; scroll-snap-type: none; }
 .carousel.is-dragging a { cursor: grabbing; }
 .carousel > .card {
+  position: relative;
   flex: 0 0 var(--card-width);
   scroll-snap-align: center;
   min-width: 0;
   border-radius: .9rem;
+  transform: translateX(var(--flow-x, 0px)) scale(var(--flow-scale, 1));
+  filter: brightness(var(--flow-light, 1));
 }
 .carousel > .card.is-current { border-color: var(--accent); box-shadow: 0 5px 18px #0005; }
 .carousel .card-links { margin-top: auto; }

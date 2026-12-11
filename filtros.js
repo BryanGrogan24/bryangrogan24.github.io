@@ -22,9 +22,8 @@ let frame;
 function select(index, animate = true) {
   const card = visible[index];
   if (!card) return;
-  const offset = card.getBoundingClientRect().left - carousel.getBoundingClientRect().left;
   carousel.scrollTo({
-    left: carousel.scrollLeft + offset - (carousel.clientWidth - card.offsetWidth) / 2,
+    left: card.offsetLeft - (carousel.clientWidth - card.offsetWidth) / 2,
     behavior: animate && !reducedMotion.matches ? 'smooth' : 'instant',
   });
 }
@@ -32,11 +31,11 @@ function select(index, animate = true) {
 function updatePosition() {
   frame = undefined;
   if (!visible.length) return;
-  const center = carousel.getBoundingClientRect().left + carousel.clientWidth / 2;
+  // Layout offsets stay stable while the visual cards move and scale.
+  const center = carousel.scrollLeft + carousel.clientWidth / 2;
   let distance = Infinity;
   visible.forEach((card, index) => {
-    const rect = card.getBoundingClientRect();
-    const gap = Math.abs(rect.left + rect.width / 2 - center);
+    const gap = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
     if (gap < distance) {
       active = index;
       distance = gap;
@@ -45,6 +44,16 @@ function updatePosition() {
   const label = `${active + 1} / ${visible.length}`;
   if (position.textContent !== label) position.textContent = label;
   for (const card of cards) card.classList.toggle('is-current', card === visible[active]);
+  for (const card of visible) {
+    const width = card.offsetWidth;
+    const delta = card.offsetLeft + width / 2 - center;
+    const depth = Math.min(Math.abs(delta) / width, 3);
+    const shift = -Math.sign(delta) * depth * width * .44;
+    card.style.setProperty('--flow-x', `${shift}px`);
+    card.style.setProperty('--flow-scale', String(1.035 - depth * .13));
+    card.style.setProperty('--flow-light', String(1 - depth * .14));
+    card.style.zIndex = String(400 - Math.round(depth * 100));
+  }
 }
 
 function filterProjects() {
@@ -82,6 +91,7 @@ search.addEventListener('input', filterProjects);
 carousel.addEventListener('scroll', () => {
   if (frame === undefined) frame = requestAnimationFrame(updatePosition);
 }, { passive: true });
+new ResizeObserver(updatePosition).observe(carousel);
 carousel.addEventListener('keydown', event => {
   if (event.target !== carousel) return;
   const actions = { ArrowLeft: () => move(-1), ArrowRight: () => move(1),
