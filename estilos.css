@@ -46,7 +46,7 @@ p { margin: .7rem 0; }
 .feature strong { color: var(--ink); font-size: 1.38rem; line-height: 1.25; }
 .feature-link { font-weight: 650; }
 .button, .filters button, .search input { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .55rem; border-radius: .4rem; border: 1px solid var(--line); padding: .45rem .85rem; }
-.button { background: var(--accent); border-color: var(--accent); color: white; font-weight: 650; text-decoration: none; }
+.button { background: var(--accent); border-color: var(--accent); color: #0b1424; font-weight: 650; text-decoration: none; }
 .button:hover { box-shadow: inset 0 0 0 2px currentColor; }
 .button.secondary { background: var(--surface); color: var(--accent); border-color: var(--line); }
 
@@ -59,7 +59,7 @@ p { margin: .7rem 0; }
 .filters { gap: .45rem; }
 .filters button, .search input { background: var(--surface); color: var(--ink); }
 .filters button { cursor: pointer; }
-.filters button[aria-pressed="true"] { color: white; background: var(--accent); border-color: var(--accent); font-weight: 650; }
+.filters button[aria-pressed="true"] { color: #0b1424; background: var(--accent); border-color: var(--accent); font-weight: 650; }
 .search { width: 100%; }
 .search input { width: 100%; }
 .skill-card, .card { background: var(--surface); border: 1px solid var(--line); border-radius: .55rem; overflow: hidden; }
@@ -103,24 +103,24 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
   .contact-panel { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; }
 }
 
-/* Warm paper, ink blue and terracotta. */
+/* Azul noche y verde menta. */
 :root {
-  --bg: #f1ece3;
-  --surface: #fffbf5;
-  --ink: #19263c;
-  --muted: #4e5766;
-  --line: #cfc4b5;
-  --accent: #8b3d2d;
-  --tint: #e9ddd0;
+  color-scheme: dark; --bg: #0b1424;
+  --surface: #142239;
+  --ink: #ecf4ff;
+  --muted: #aebdd1;
+  --line: #354860;
+  --accent: #74e0ad;
+  --tint: #182e42;
 }
 
 .site-header { background: var(--surface); }
 .hero { align-items: stretch; gap: 1rem; padding-block: clamp(1.4rem, 4vw, 3.5rem); }
 .hero-copy, .feature { border-radius: .9rem; padding: clamp(1.3rem, 5vw, 3rem); }
-.hero-copy { background: var(--ink); color: var(--surface); }
+.hero-copy { background: #112943; color: var(--ink); }
 .hero h1 { max-width: 10ch; font-size: clamp(3rem, 9vw, 6.75rem); }
-.hero-copy .intro, .hero-copy .meta { color: #e3dacf; }
-.hero-copy .button:not(.secondary) { background: #f1ba96; border-color: #f1ba96; color: var(--ink); }
+.hero-copy .intro, .hero-copy .meta { color: var(--muted); }
+.hero-copy .button:not(.secondary) { background: var(--accent); border-color: var(--accent); color: #0b1424; }
 .feature { align-content: center; border-color: var(--line); gap: 1rem; }
 .feature strong { font-size: clamp(1.55rem, 3vw, 2.25rem); }
 .profile-section, .projects { border-top-color: var(--line); }
@@ -168,33 +168,13 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
   min-width: 0;
   border-radius: .9rem;
 }
-.carousel > .card.is-current { border-color: var(--accent); box-shadow: 0 5px 18px #5230221c; }
+.carousel > .card.is-current { border-color: var(--accent); box-shadow: 0 5px 18px #0005; }
 .carousel .card-links { margin-top: auto; }
 .carousel .tags { margin-bottom: 1rem; }
-.carousel .project-media {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-bottom: 1px solid var(--line);
-}
-.carousel .project-media::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  aspect-ratio: 9 / 8;
-  background: var(--tint) url('./portadas-proyectos.png') var(--x, 0%) var(--y, 0%) / 400% 300% no-repeat;
-}
-.preview-2, .preview-6, .preview-10 { --x: 33.3333%; }
-.preview-3, .preview-7, .preview-11 { --x: 66.6667%; }
-.preview-4, .preview-8 { --x: 100%; }
-.preview-5, .preview-6, .preview-7, .preview-8 { --y: 50%; }
-.preview-9, .preview-10, .preview-11 { --y: 100%; }
-.preview-note { margin-top: .45rem; }
-
 @media (min-width: 60rem) {
   .hero { gap: 1rem; }
   .carousel { --card-width: min(31rem, 55%); }
 }
+
+.carousel img.project-media { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); }
+.carousel .card-body { min-height: 18rem; }
