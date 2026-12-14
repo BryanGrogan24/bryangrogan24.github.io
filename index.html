@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portafolio de Bryan Grogan: desarrollo de software, bases de datos, soluciones en la nube (AWS), web, móvil y Unity."><title>Bryan Grogan | Portafolio</title><link rel="stylesheet" href="estilos.css?v=tecnologias-1">
+<meta name="description" content="Portafolio de Bryan Grogan: desarrollo de software, bases de datos, soluciones en la nube (AWS), web, móvil y Unity."><title>Bryan Grogan | Portafolio</title><link rel="stylesheet" href="estilos.css?v=proyectos-13">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
 <script src="presentacion.js" defer></script>
 </head>
@@ -39,7 +39,7 @@
 <section id="destacados" aria-labelledby="titulo-destacados">
   <div class="section-head">
     <h2 id="titulo-destacados">Proyectos destacados</h2>
-    <a href="#proyectos">Ver los 11 ↓</a>
+    <a href="#proyectos">Ver los 13 ↓</a>
   </div>
   <article class="showcase">
     <a class="preview" href="valoracion-geriatrica.html">
@@ -57,6 +57,16 @@
     </div>
   </article>
   <article class="showcase">
+    <a class="preview" href="https://github.com/becerrallan/EntreDosMundos"><img class="project-media" src="entre-dos-mundos.png" alt="Menú de Ecos del Umbral con el personaje frente al reloj del observatorio" width="1600" height="900" loading="lazy"></a>
+    <div>
+      <p class="meta">Académico · Videojuego 2D · En equipo</p>
+      <h3>Entre Dos Mundos · Ecos del Umbral</h3>
+      <p>Alterna entre el mundo real y el de los ecos para abrir caminos y resolver acertijos. En el equipo me encargué del nivel El Observatorio Astral, las consultas con LINQ y el guardado en JSON.</p>
+      <ul class="tags" aria-label="Tecnologías"><li>Unity 6</li><li>C#</li><li>URP 2D</li><li>LINQ</li><li>JSON</li></ul>
+      <div class="actions"><a href="https://github.com/becerrallan/EntreDosMundos">Repositorio del equipo ↗</a></div>
+    </div>
+  </article>
+  <article class="showcase">
     <a class="preview" href="https://github.com/XACP2806/-Proyectos-Proyecto_Estacionamiento_Inteligente">
       <img src="estacionamiento-real.png" alt="Simulador ParkLab con el mapa del estacionamiento y sus controles" width="1400" height="875" loading="lazy">
     </a>
@@ -69,7 +79,7 @@
     </div>
   </article>
 </section>
-<section id="proyectos" class="projects" aria-labelledby="titulo-proyectos"><div class="section-head"><h2 id="titulo-proyectos">Todos los proyectos</h2><p id="resultados" role="status">11 proyectos</p></div>
+<section id="proyectos" class="projects" aria-labelledby="titulo-proyectos"><div class="section-head"><h2 id="titulo-proyectos">Todos los proyectos</h2><p id="resultados" role="status">13 proyectos</p></div>
 <div class="controls" id="controles" hidden><div class="filters" role="group" aria-label="Filtrar por categoría">
 <button type="button" aria-pressed="true" data-filter="Todos">Todos</button><button type="button" aria-pressed="false" data-filter="Personales">Personales</button><button type="button" aria-pressed="false" data-filter="Académicos">Académicos</button><button type="button" aria-pressed="false" data-filter="Prácticas">Prácticas</button>
 </div><label class="search"><span class="sr-only">Buscar proyectos o tecnologías</span><input id="buscar" type="search" placeholder="Buscar proyectos…"></label></div>
@@ -87,6 +97,26 @@
       <p>Aplicación de escritorio para gestionar servicios de preparación y ambientación de inmuebles. Usa una arquitectura por capas y PostgreSQL con triggers y transacciones.</p>
       <ul class="tags" aria-label="Tecnologías"><li>Java 21</li><li>JavaFX</li><li>PostgreSQL 17</li><li>SQL</li><li>JDBC</li><li>HikariCP</li></ul>
       <div class="card-links"><a href="https://github.com/becerrallan/ProyectoBaseDeDatos">Repositorio del equipo ↗</a></div>
+    </div>
+  </article>
+  <article class="card" id="wellhub-dw" data-category="Académicos">
+    <div class="dw-cover" aria-hidden="true"><strong>Wellhub DW</strong><span>OLTP → Pentaho ETL → Data Warehouse</span></div>
+    <div class="card-body">
+      <p class="meta">Académico · Base de Datos II · En equipo</p>
+      <h3><a href="https://github.com/AlexGamerylo/wellhub-dw">Wellhub DW</a></h3>
+      <p>Proyecto de la UEES para analizar el uso de planes de bienestar corporativo en un almacén de datos. Mi responsabilidad es el proceso ETL en Pentaho, desde la limpieza y el manejo de históricos hasta la carga de datos.</p>
+      <ul class="tags" aria-label="Tecnologías"><li>Pentaho</li><li>ETL</li><li>SQL</li><li>React</li><li>Node.js</li></ul>
+      <div class="card-links"><a href="https://github.com/AlexGamerylo/wellhub-dw">Repositorio del equipo ↗</a></div>
+    </div>
+  </article>
+  <article class="card" id="entre-dos-mundos" data-category="Académicos">
+    <img class="project-media" src="entre-dos-mundos.png" alt="Menú de Ecos del Umbral con el personaje frente al reloj del observatorio" width="1600" height="900" loading="lazy">
+    <div class="card-body">
+      <p class="meta">Académico · Videojuego 2D · En equipo</p>
+      <h3><a href="https://github.com/becerrallan/EntreDosMundos">Entre Dos Mundos · Ecos del Umbral</a></h3>
+      <p>Alterna entre el mundo real y el de los ecos para abrir caminos y resolver acertijos. En el equipo me encargué del nivel El Observatorio Astral, las consultas con LINQ y el guardado en JSON.</p>
+      <ul class="tags" aria-label="Tecnologías"><li>Unity 6</li><li>C#</li><li>URP 2D</li><li>LINQ</li><li>JSON</li></ul>
+      <div class="card-links"><a href="https://github.com/becerrallan/EntreDosMundos">Repositorio del equipo ↗</a></div>
     </div>
   </article>
   <article class="card" id="estacionamiento-inteligente" data-category="Académicos">
@@ -213,10 +243,10 @@
   </div>
   <details class="skill-examples">
     <summary>Ver habilidades por área y proyectos relacionados</summary>
-    <div class="skills-grid"><article class="skill-card"><h3>Bases de Datos &amp; Cloud</h3><p>Modelado relacional, acceso a datos desde Java y formación en ingeniería de datos y arquitectura en AWS.</p><ul class="tags" aria-label="Tecnologías"><li>PostgreSQL 17</li><li>SQL</li><li>JDBC</li><li>HikariCP</li><li>AWS</li></ul><ul class="skill-links"><li><a href="#home-staging">Sistema Home Staging →</a></li><li><a href="#certificaciones">Insignias AWS Academy →</a></li></ul></article><article class="skill-card"><h3>Desarrollo web</h3><p>Formularios, paneles de usuario, autenticación e informes imprimibles.</p><ul class="tags" aria-label="Tecnologías"><li>React</li><li>TypeScript</li><li>Vinext</li><li>Tailwind CSS</li><li>Laravel</li><li>PHP</li><li>Blade</li><li>Supabase</li><li>PostgreSQL</li><li>Cloudflare Pages</li></ul>
+    <div class="skills-grid"><article class="skill-card"><h3>Bases de Datos &amp; Cloud</h3><p>Modelado relacional, acceso a datos desde Java y formación en ingeniería de datos y arquitectura en AWS.</p><ul class="tags" aria-label="Tecnologías"><li>PostgreSQL 17</li><li>SQL</li><li>JDBC</li><li>HikariCP</li><li>AWS</li></ul><ul class="skill-links"><li><a href="https://github.com/AlexGamerylo/wellhub-dw">Wellhub DW ↗</a></li><li><a href="#home-staging">Sistema Home Staging →</a></li><li><a href="#certificaciones">Insignias AWS Academy →</a></li></ul></article><article class="skill-card"><h3>Desarrollo web</h3><p>Formularios, paneles de usuario, autenticación e informes imprimibles.</p><ul class="tags" aria-label="Tecnologías"><li>React</li><li>TypeScript</li><li>Vinext</li><li>Tailwind CSS</li><li>Laravel</li><li>PHP</li><li>Blade</li><li>Supabase</li><li>PostgreSQL</li><li>Cloudflare Pages</li></ul>
 <ul class="skill-links" aria-label="Proyectos de Desarrollo web"><li><a href="valoracion-geriatrica.html">VIG Clínico para Fisioterapia <span aria-hidden="true">→</span></a></li><li><a href="autenticacion-laravel.html">Autenticación con Laravel <span aria-hidden="true">→</span></a></li></ul></article>
 <article class="skill-card"><h3>Videojuegos 2D y 3D</h3><p>Prototipos, controles de conducción, colisiones y mecánicas de plataformas.</p><ul class="tags" aria-label="Tecnologías"><li>Unity</li><li>C#</li></ul>
-<ul class="skill-links" aria-label="Proyectos de Videojuegos 2D y 3D"><li><a href="circuito-arcade.html">Circuito arcade 3D <span aria-hidden="true">→</span></a></li><li><a href="valle-del-ocaso.html">Valle del Ocaso <span aria-hidden="true">→</span></a></li><li><a href="practica-unity.html">Lenguajes de Programación en Unity <span aria-hidden="true">→</span></a></li></ul></article>
+<ul class="skill-links" aria-label="Proyectos de Videojuegos 2D y 3D"><li><a href="https://github.com/becerrallan/EntreDosMundos">Entre Dos Mundos ↗</a></li><li><a href="circuito-arcade.html">Circuito arcade 3D <span aria-hidden="true">→</span></a></li><li><a href="valle-del-ocaso.html">Valle del Ocaso <span aria-hidden="true">→</span></a></li><li><a href="practica-unity.html">Lenguajes de Programación en Unity <span aria-hidden="true">→</span></a></li></ul></article>
 <article class="skill-card"><h3>Desarrollo móvil</h3><p>Pantallas para Android, listados y persistencia local.</p><ul class="tags" aria-label="Tecnologías"><li>Android Studio</li><li>Java</li><li>XML</li><li>SQLite</li></ul>
 <ul class="skill-links" aria-label="Proyectos de Desarrollo móvil"><li><a href="primera-app-android.html">Primera app Android <span aria-hidden="true">→</span></a></li></ul></article>
 <article class="skill-card"><h3>Fundamentos de programación</h3><p>Ejercicios en distintos lenguajes y prácticas de programación lógica.</p><ul class="tags" aria-label="Tecnologías"><li>C++</li><li>Python</li><li>Prolog</li></ul>
