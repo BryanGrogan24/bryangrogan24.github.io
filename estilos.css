@@ -124,44 +124,33 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
 }
 .carousel-buttons button:hover:not(:disabled) { background: var(--tint); }
 .carousel-buttons button:disabled { opacity: .45; cursor: default; }
-.carousel {
-  position: relative;
+.carousel.flow {
+  display: grid;
   isolation: isolate;
-  --card-width: min(32rem, 88%);
-  display: flex;
-  align-items: stretch;
-  gap: 1rem;
-  max-width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
+  grid-template-columns: minmax(0, min(27rem, 79%));
+  justify-content: center;
+  overflow: clip;
+  padding-block: 2rem;
+  touch-action: pan-y pinch-zoom;
   cursor: grab;
-  padding: 1rem .25rem;
+  user-select: none;
 }
-.carousel::before, .carousel::after {
-  content: "";
-  flex: 0 0 max(0px, calc((100% - var(--card-width)) / 2 - 1rem));
-}
-.carousel.is-dragging { cursor: grabbing; user-select: none; scroll-snap-type: none; }
-.carousel.is-dragging a { cursor: grabbing; }
-.carousel > .card {
-  position: relative;
-  flex: 0 0 var(--card-width);
-  scroll-snap-align: center;
+.flow > .card {
+  grid-area: 1 / 1;
   min-width: 0;
   border-radius: .9rem;
-  transform: translateX(var(--flow-x, 0px)) scale(var(--flow-scale, 1));
-  filter: brightness(var(--flow-light, 1));
+  backface-visibility: hidden;
 }
-.carousel > .card.is-current { border-color: var(--accent); box-shadow: 0 5px 18px #0005; }
+.flow > .card:not(.is-current) { cursor: pointer; }
+.flow > .card:not(.is-current) a { pointer-events: none; }
+.flow.is-dragging, .flow.is-dragging * { cursor: grabbing; }
+.flow > .card.is-current {
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px #0007, 0 0 22px #60e9b024;
+}
 .carousel .card-links { margin-top: auto; }
 .carousel .tags { margin-bottom: 1rem; }
-@media (min-width: 60rem) {
 
-  .carousel { --card-width: min(31rem, 55%); }
-}
 
 .carousel img.project-media { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); }
 .carousel .card-body { min-height: 18rem; }

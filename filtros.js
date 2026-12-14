@@ -17,43 +17,58 @@ let visible = cards;
 let active = 0;
 let drag;
 let suppressClick = false;
+let offset = 0;
 let frame;
+let wheelTimer;
 
-function select(index, animate = true) {
-  const card = visible[index];
-  if (!card) return;
-  carousel.scrollTo({
-    left: card.offsetLeft - (carousel.clientWidth - card.offsetWidth) / 2,
-    behavior: animate && !reducedMotion.matches ? 'smooth' : 'instant',
+function wrap(value) {
+  return ((value % visible.length) + visible.length) % visible.length;
+}
+
+function render() {
+  const size = visible.length;
+  if (!size) return;
+  active = wrap(Math.round(offset));
+  const label = `${active + 1} / ${size}`;
+  if (position.textContent !== label) position.textContent = label;
+
+  visible.forEach((card, index) => {
+    // Use the shortest distance around the ring, including across the last card.
+    const delta = wrap(index - offset + size / 2) - size / 2;
+    const depth = Math.abs(delta);
+    const current = index === active;
+    card.classList.toggle('is-current', current);
+    card.setAttribute('aria-hidden', String(!current));
+    for (const link of card.querySelectorAll('a')) link.tabIndex = current ? 0 : -1;
+    card.style.visibility = depth >= 2.9 ? 'hidden' : 'visible';
+    if (depth >= 2.9) return;
+
+    const side = Math.sign(delta);
+    const turn = Math.min(depth, 1);
+    const x = side * (turn * 67 + Math.max(0, depth - 1) * 38);
+    const tilt = reducedMotion.matches ? 0 : -side * turn * 24;
+    card.style.transform = `translateX(${x}%) perspective(1100px) rotateY(${tilt}deg) scale(${1 - depth * .13})`;
+    card.style.zIndex = String(300 - Math.round(depth * 100));
+    card.style.filter = `brightness(${1 - depth * .22})`;
+    card.style.opacity = Math.min(1, 2.9 - depth);
   });
 }
 
-function updatePosition() {
-  frame = undefined;
+function select(index, animate = true) {
   if (!visible.length) return;
-  // Layout offsets stay stable while the visual cards move and scale.
-  const center = carousel.scrollLeft + carousel.clientWidth / 2;
-  let distance = Infinity;
-  visible.forEach((card, index) => {
-    const gap = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
-    if (gap < distance) {
-      active = index;
-      distance = gap;
-    }
-  });
-  const label = `${active + 1} / ${visible.length}`;
-  if (position.textContent !== label) position.textContent = label;
-  for (const card of cards) card.classList.toggle('is-current', card === visible[active]);
-  for (const card of visible) {
-    const width = card.offsetWidth;
-    const delta = card.offsetLeft + width / 2 - center;
-    const depth = Math.min(Math.abs(delta) / width, 3);
-    const shift = -Math.sign(delta) * depth * width * .44;
-    card.style.setProperty('--flow-x', `${shift}px`);
-    card.style.setProperty('--flow-scale', String(1.035 - depth * .13));
-    card.style.setProperty('--flow-light', String(1 - depth * .14));
-    card.style.zIndex = String(400 - Math.round(depth * 100));
+  clearTimeout(wheelTimer);
+  cancelAnimationFrame(frame);
+  const start = offset;
+  const duration = animate && !reducedMotion.matches ? 430 : 0;
+  const began = performance.now();
+  function advance(now) {
+    const progress = duration ? Math.min(1, Math.max(0, (now - began) / duration)) : 1;
+    offset = start + (index - start) * (1 - (1 - progress) ** 3);
+    if (progress === 1) offset = wrap(index);
+    render();
+    if (progress < 1) frame = requestAnimationFrame(advance);
   }
+  advance(began);
 }
 
 function filterProjects() {
@@ -71,7 +86,7 @@ function filterProjects() {
   navigation.hidden = !visible.length;
   previous.disabled = next.disabled = visible.length < 2;
   select(0, false);
-  updatePosition();
+
 }
 
 for (const button of filters) {
@@ -82,16 +97,12 @@ for (const button of filters) {
 }
 
 function move(step) {
-  select((active + step + visible.length) % visible.length);
+  select(Math.round(offset) + step);
 }
 
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
 search.addEventListener('input', filterProjects);
-carousel.addEventListener('scroll', () => {
-  if (frame === undefined) frame = requestAnimationFrame(updatePosition);
-}, { passive: true });
-new ResizeObserver(updatePosition).observe(carousel);
 carousel.addEventListener('keydown', event => {
   if (event.target !== carousel) return;
   const actions = { ArrowLeft: () => move(-1), ArrowRight: () => move(1),
@@ -103,43 +114,62 @@ carousel.addEventListener('keydown', event => {
 
 carousel.addEventListener('pointerdown', event => {
   suppressClick = false;
-  if (event.pointerType !== 'mouse' || event.button !== 0) return;
-  drag = { id: event.pointerId, origin: event.clientX, left: carousel.scrollLeft };
+  if (!event.isPrimary || event.button !== 0 || visible.length < 2) return;
+  drag = { id: event.pointerId, origin: event.clientX, start: offset,
+    step: visible[active].offsetWidth * .63 };
+  event.target.setPointerCapture(event.pointerId);
 });
 
 carousel.addEventListener('pointermove', event => {
   if (!drag || drag.id !== event.pointerId) return;
   const delta = event.clientX - drag.origin;
-  if (!suppressClick && Math.abs(delta) < 7) return;
+  if (!suppressClick && Math.abs(delta) < 6) return;
   if (!suppressClick) {
-    suppressClick = true;
+    cancelAnimationFrame(frame);
+    clearTimeout(wheelTimer);
     carousel.setPointerCapture(event.pointerId);
     carousel.classList.add('is-dragging');
+    suppressClick = true;
   }
-  event.preventDefault();
-  carousel.scrollLeft = drag.left - delta;
+  offset = drag.start - delta / drag.step;
+  render();
 });
 
-function finishDrag() {
-  if (!drag) return;
+function finishDrag(event) {
+  if (!drag || drag.id !== event.pointerId) return;
+  const distance = offset - drag.start;
   drag = undefined;
   carousel.classList.remove('is-dragging');
   if (suppressClick) {
-    updatePosition();
-    select(active);
+    const nudge = Math.abs(distance) > .18 ? Math.sign(distance) * .32 : 0;
+    select(Math.round(offset + nudge));
   }
 }
 
 window.addEventListener('pointerup', finishDrag);
-carousel.addEventListener('pointercancel', finishDrag);
+window.addEventListener('pointercancel', finishDrag);
 carousel.addEventListener('dragstart', event => event.preventDefault());
 carousel.addEventListener('click', event => {
+  const index = visible.indexOf(event.target.closest('.card'));
   if (suppressClick && event.detail) {
     event.preventDefault();
-    event.stopPropagation();
+  } else if (index >= 0 && index !== active) {
+    event.preventDefault();
+    const size = visible.length;
+    select(offset + wrap(index - offset + size / 2) - size / 2);
   }
   suppressClick = false;
 }, true);
+
+carousel.addEventListener('wheel', event => {
+  if (visible.length < 2 || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+  event.preventDefault();
+  cancelAnimationFrame(frame);
+  offset += event.deltaX / (visible[active].offsetWidth * .7);
+  render();
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => select(Math.round(offset)), 100);
+}, { passive: false });
 
 for (const link of document.querySelectorAll('a[href="#home-staging"]')) {
   link.addEventListener('click', () => {
@@ -152,5 +182,6 @@ for (const link of document.querySelectorAll('a[href="#home-staging"]')) {
   });
 }
 
+carousel.classList.add('flow');
 controls.hidden = false;
 filterProjects();
