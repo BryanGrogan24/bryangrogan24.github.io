@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portafolio de Bryan Grogan: desarrollo de software, bases de datos, soluciones en la nube (AWS), web, móvil y Unity."><title>Bryan Grogan | Portafolio</title><link rel="stylesheet" href="estilos.css?v=destacados-1"></head>
+<meta name="description" content="Portafolio de Bryan Grogan: desarrollo de software, bases de datos, soluciones en la nube (AWS), web, móvil y Unity."><title>Bryan Grogan | Portafolio</title><link rel="stylesheet" href="estilos.css?v=tecnologias-1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
+<script src="presentacion.js" defer></script>
+</head>
 <body class="portfolio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
@@ -19,7 +22,11 @@
     <div class="shell">
       <p class="greeting">Hola, soy</p>
       <h1 id="titulo">Bryan Grogan<span>.</span></h1>
-      <p class="type-line"><span>Desarrollo software.</span></p>
+      <div class="type-line">
+        <span class="sr-only">Desarrollo software, diseño bases de datos y creo aplicaciones web y móviles.</span>
+        <span class="phrase" aria-hidden="true">Desarrollo software.</span>
+        <button type="button" class="pause" aria-label="Pausar animación" hidden>Ⅱ</button>
+      </div>
       <p class="intro">Ingeniería en Computación en la UEES · Guayaquil, Ecuador</p>
       <div class="actions">
         <a class="button" href="#destacados">Proyectos ↓</a>
@@ -157,14 +164,65 @@
   </div>
 </section>
 <section id="habilidades" class="profile-section" aria-labelledby="titulo-habilidades">
-<div class="section-head"><h2 id="titulo-habilidades">Habilidades</h2></div><div class="skills-grid"><article class="skill-card"><h3>Bases de Datos &amp; Cloud</h3><p>Modelado relacional, acceso a datos desde Java y formación en ingeniería de datos y arquitectura en AWS.</p><ul class="tags" aria-label="Tecnologías"><li>PostgreSQL 17</li><li>SQL</li><li>JDBC</li><li>HikariCP</li><li>AWS</li></ul><ul class="skill-links"><li><a href="#home-staging">Sistema Home Staging →</a></li><li><a href="#certificaciones">Insignias AWS Academy →</a></li></ul></article><article class="skill-card"><h3>Desarrollo web</h3><p>Formularios, paneles de usuario, autenticación e informes imprimibles.</p><ul class="tags" aria-label="Tecnologías"><li>React</li><li>TypeScript</li><li>Vinext</li><li>Tailwind CSS</li><li>Laravel</li><li>PHP</li><li>Blade</li><li>Supabase</li><li>PostgreSQL</li><li>Cloudflare Pages</li></ul>
+<div class="section-head"><h2 id="titulo-habilidades">Habilidades</h2></div>
+  <div class="tech-group">
+    <h3>Lenguajes</h3>
+    <ul>
+      <li><i class="devicon-c-plain" aria-hidden="true"></i>C</li>
+      <li><i class="devicon-cplusplus-plain" aria-hidden="true"></i>C++</li>
+      <li><i class="devicon-csharp-plain" aria-hidden="true"></i>C#</li>
+      <li><i class="devicon-java-plain" aria-hidden="true"></i>Java</li>
+      <li><i class="devicon-javascript-plain" aria-hidden="true"></i>JavaScript</li>
+      <li><i class="devicon-typescript-plain" aria-hidden="true"></i>TypeScript</li>
+      <li><i class="devicon-python-plain" aria-hidden="true"></i>Python</li>
+      <li><i class="devicon-azuresqldatabase-plain" aria-hidden="true"></i>SQL</li>
+      <li><i class="devicon-php-plain" aria-hidden="true"></i>PHP</li>
+      <li><i class="devicon-prolog-plain" aria-hidden="true"></i>Prolog</li>
+      <li><i class="devicon-html5-plain" aria-hidden="true"></i>HTML5</li>
+      <li><i class="devicon-css3-plain" aria-hidden="true"></i>CSS3</li>
+      <li><i class="devicon-xml-plain" aria-hidden="true"></i>XML</li>
+    </ul>
+  </div>
+  <div class="tech-group">
+    <h3>Frameworks y bibliotecas</h3>
+    <ul>
+      <li><i class="devicon-react-plain" aria-hidden="true"></i>React</li>
+      <li><i class="devicon-laravel-plain" aria-hidden="true"></i>Laravel</li>
+      <li><i class="devicon-tailwindcss-plain" aria-hidden="true"></i>Tailwind CSS</li>
+      <li><i class="devicon-java-plain" aria-hidden="true"></i>JavaFX</li>
+      <li><i class="devicon-laravel-plain" aria-hidden="true"></i>Blade</li>
+      <li><i aria-hidden="true">&lt;/&gt;</i>Vinext</li>
+      <li><i class="devicon-java-plain" aria-hidden="true"></i>HikariCP</li>
+    </ul>
+  </div>
+  <div class="tech-group">
+    <h3>Plataformas y herramientas</h3>
+    <ul>
+      <li><i class="devicon-git-plain" aria-hidden="true"></i>Git</li>
+      <li><i class="devicon-github-plain" aria-hidden="true"></i>GitHub</li>
+      <li><i class="devicon-amazonwebservices-plain" aria-hidden="true"></i>AWS</li>
+      <li><i class="devicon-supabase-plain" aria-hidden="true"></i>Supabase</li>
+      <li><i class="devicon-postgresql-plain" aria-hidden="true"></i>PostgreSQL</li>
+      <li><i class="devicon-sqlite-plain" aria-hidden="true"></i>SQLite</li>
+      <li><i class="devicon-unity-plain" aria-hidden="true"></i>Unity</li>
+      <li><i class="devicon-androidstudio-plain" aria-hidden="true"></i>Android Studio</li>
+      <li><i class="devicon-vscode-plain" aria-hidden="true"></i>VS Code</li>
+      <li><i class="devicon-cloudflare-plain" aria-hidden="true"></i>Cloudflare Pages</li>
+      <li><i class="devicon-java-plain" aria-hidden="true"></i>JDBC</li>
+    </ul>
+  </div>
+  <details class="skill-examples">
+    <summary>Ver habilidades por área y proyectos relacionados</summary>
+    <div class="skills-grid"><article class="skill-card"><h3>Bases de Datos &amp; Cloud</h3><p>Modelado relacional, acceso a datos desde Java y formación en ingeniería de datos y arquitectura en AWS.</p><ul class="tags" aria-label="Tecnologías"><li>PostgreSQL 17</li><li>SQL</li><li>JDBC</li><li>HikariCP</li><li>AWS</li></ul><ul class="skill-links"><li><a href="#home-staging">Sistema Home Staging →</a></li><li><a href="#certificaciones">Insignias AWS Academy →</a></li></ul></article><article class="skill-card"><h3>Desarrollo web</h3><p>Formularios, paneles de usuario, autenticación e informes imprimibles.</p><ul class="tags" aria-label="Tecnologías"><li>React</li><li>TypeScript</li><li>Vinext</li><li>Tailwind CSS</li><li>Laravel</li><li>PHP</li><li>Blade</li><li>Supabase</li><li>PostgreSQL</li><li>Cloudflare Pages</li></ul>
 <ul class="skill-links" aria-label="Proyectos de Desarrollo web"><li><a href="valoracion-geriatrica.html">VIG Clínico para Fisioterapia <span aria-hidden="true">→</span></a></li><li><a href="autenticacion-laravel.html">Autenticación con Laravel <span aria-hidden="true">→</span></a></li></ul></article>
 <article class="skill-card"><h3>Videojuegos 2D y 3D</h3><p>Prototipos, controles de conducción, colisiones y mecánicas de plataformas.</p><ul class="tags" aria-label="Tecnologías"><li>Unity</li><li>C#</li></ul>
 <ul class="skill-links" aria-label="Proyectos de Videojuegos 2D y 3D"><li><a href="circuito-arcade.html">Circuito arcade 3D <span aria-hidden="true">→</span></a></li><li><a href="valle-del-ocaso.html">Valle del Ocaso <span aria-hidden="true">→</span></a></li><li><a href="practica-unity.html">Lenguajes de Programación en Unity <span aria-hidden="true">→</span></a></li></ul></article>
 <article class="skill-card"><h3>Desarrollo móvil</h3><p>Pantallas para Android, listados y persistencia local.</p><ul class="tags" aria-label="Tecnologías"><li>Android Studio</li><li>Java</li><li>XML</li><li>SQLite</li></ul>
 <ul class="skill-links" aria-label="Proyectos de Desarrollo móvil"><li><a href="primera-app-android.html">Primera app Android <span aria-hidden="true">→</span></a></li></ul></article>
 <article class="skill-card"><h3>Fundamentos de programación</h3><p>Ejercicios en distintos lenguajes y prácticas de programación lógica.</p><ul class="tags" aria-label="Tecnologías"><li>C++</li><li>Python</li><li>Prolog</li></ul>
-<ul class="skill-links" aria-label="Proyectos de Fundamentos de programación"><li><a href="actividad-cpp-python.html">Actividad de C++ y Python <span aria-hidden="true">→</span></a></li><li><a href="ejercicios-prolog.html">Ejercicios con Prolog <span aria-hidden="true">→</span></a></li></ul></article></div></section>
+<ul class="skill-links" aria-label="Proyectos de Fundamentos de programación"><li><a href="actividad-cpp-python.html">Actividad de C++ y Python <span aria-hidden="true">→</span></a></li><li><a href="ejercicios-prolog.html">Ejercicios con Prolog <span aria-hidden="true">→</span></a></li></ul></article></div>
+  </details>
+</section>
 <section id="contacto" class="profile-section contact-section" aria-labelledby="titulo-contacto"><div class="contact-panel">
 <div><h2 id="titulo-contacto">Contacto</h2><p>Si quieres conversar sobre un proyecto o proponer una colaboración, puedes escribirme por correo o en GitHub.</p></div>
 <div class="contact-actions"><div class="actions"><a class="button" href="mailto:bryan.grogan06@gmail.com">Enviar correo</a><a href="https://www.linkedin.com/search/results/people/?keywords=Bryan%20Grogan%20Fuentes">Buscar en LinkedIn ↗</a></div><p><a href="mailto:bryan.grogan06@gmail.com">bryan.grogan06@gmail.com</a></p><a class="button" href="https://github.com/BryanGrogan24/bryangrogan24.github.io/issues/new?title=Contacto%20desde%20el%20portafolio" aria-describedby="contacto-nota">Escribirme en GitHub <span aria-hidden="true">↗</span></a>
