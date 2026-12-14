@@ -183,3 +183,5 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
 
 .carousel img.project-media { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); }
 .carousel .card-body { min-height: 18rem; }
+
+.carousel img.project-media--portrait { object-fit: contain; background: var(--bg); }
