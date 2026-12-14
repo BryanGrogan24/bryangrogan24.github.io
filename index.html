@@ -1,40 +1,68 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portafolio de Bryan Grogan: desarrollo de software, bases de datos, soluciones en la nube (AWS), web, móvil y Unity."><title>Bryan Grogan | Portafolio</title><link rel="stylesheet" href="estilos.css?v=capturas-4"></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="site-header"><div class="shell nav"><a class="brand" href="./" aria-label="Inicio, Bryan Grogan"><span class="monogram" aria-hidden="true">BG</span> Bryan Grogan</a>
-<nav aria-label="Navegación principal"><a href="./#sobre-mi">Sobre mí</a><a href="./#habilidades">Habilidades</a><a href="./#proyectos">Proyectos</a><a href="./#contacto">Contacto</a></nav></div></header>
-<main id="contenido"><div class="shell"><section class="hero" aria-labelledby="titulo">
-  <div class="hero-copy">
-    <p class="meta">Ingeniería en Computación · UEES · Guayaquil, Ecuador</p>
-    <h1 id="titulo">Bryan Grogan</h1>
-    <p class="intro">Desarrollo de software, bases de datos relacionales, soluciones cloud (AWS) y aplicaciones multiplataforma.</p>
-    <div class="actions"><a class="button" href="#proyectos">Proyectos ↓</a><a class="button secondary" href="https://github.com/BryanGrogan24">GitHub ↗</a><a class="button secondary" href="https://www.linkedin.com/search/results/people/?keywords=Bryan%20Grogan%20Fuentes">Buscar en LinkedIn ↗</a></div>
+<meta name="description" content="Portafolio de Bryan Grogan: desarrollo de software, bases de datos, soluciones en la nube (AWS), web, móvil y Unity."><title>Bryan Grogan | Portafolio</title><link rel="stylesheet" href="estilos.css?v=destacados-1"></head>
+<body class="portfolio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="shell nav">
+    <a class="brand" href="#contenido" aria-label="Inicio, Bryan Grogan">&lt;Bryan <span>/&gt;</span></a>
+    <nav aria-label="Navegación principal">
+      <a href="#destacados">Proyectos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
   </div>
-  <a class="feature" href="#home-staging"><span class="meta">Proyecto destacado · Bases de datos</span><strong>Sistema de gestión para empresa de Home Staging</strong><span>Java 21 · JavaFX · PostgreSQL 17</span><span class="feature-link">Ver proyecto ↓</span></a>
-</section>
-<section id="sobre-mi" class="profile-section about" aria-labelledby="titulo-sobre-mi">
-<h2 id="titulo-sobre-mi">Sobre mí</h2><div class="about-copy">
-<p>Soy Bryan Joseph Grogan Fuentes, estudiante de quinto semestre de Ingeniería en Computación en la Universidad de Especialidades Espíritu Santo (UEES), en Guayaquil, Ecuador, enfocado en el desarrollo de software, diseño de bases de datos relacionales y soluciones en la nube. Cuento con formación certificada por AWS Academy en <strong>Data Engineering</strong> y <strong>Cloud Architecting</strong>, además de nivel de inglés B2.</p>
-<p>Mi experiencia abarca desde el desarrollo de aplicaciones de escritorio en Java y arquitecturas con PostgreSQL (normalización, triggers, transacciones y cargas automatizadas de datos) hasta aplicaciones web clínicas, apps móviles en Android y prototipos interactivos en Unity con C#. Me interesa aportar en equipos de desarrollo, datos o innovación tecnológica donde pueda resolver problemas reales con código limpio y bien documentado.</p>
-<p>Trabajo con Java, PostgreSQL y SQL, Python y C++. Uso Git y GitHub para gestionar cambios y colaborar. Mi nivel de inglés es B2 (intermedio alto).</p></div></section>
-<section id="certificaciones" class="profile-section" aria-labelledby="titulo-certificaciones">
-  <div class="section-head"><h2 id="titulo-certificaciones">Certificaciones</h2></div>
-  <div class="skills-grid">
-    <article class="skill-card"><p class="meta">AWS Academy Graduate · 40 horas</p><h3>Data Engineering</h3><p><a href="https://www.credly.com/go/xjCKFjnz">Ver insignia de Data Engineering en Credly ↗</a></p></article>
-    <article class="skill-card"><p class="meta">AWS Academy Graduate · 60 horas</p><h3>Cloud Architecting</h3><p><a href="https://www.credly.com/go/IDtbsB5P">Ver insignia de Cloud Architecting en Credly ↗</a></p></article>
+</header>
+<main id="contenido">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="shell">
+      <p class="greeting">Hola, soy</p>
+      <h1 id="titulo">Bryan Grogan<span>.</span></h1>
+      <p class="type-line"><span>Desarrollo software.</span></p>
+      <p class="intro">Ingeniería en Computación en la UEES · Guayaquil, Ecuador</p>
+      <div class="actions">
+        <a class="button" href="#destacados">Proyectos ↓</a>
+        <a href="https://github.com/BryanGrogan24">GitHub ↗</a>
+        <a href="https://www.linkedin.com/search/results/people/?keywords=Bryan%20Grogan%20Fuentes">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+<div class="shell">
+<section id="destacados" aria-labelledby="titulo-destacados">
+  <div class="section-head">
+    <h2 id="titulo-destacados">Proyectos destacados</h2>
+    <a href="#proyectos">Ver los 11 ↓</a>
   </div>
+  <article class="showcase">
+    <a class="preview" href="valoracion-geriatrica.html">
+      <img src="vig-clinico.png" alt="Panel clínico de VIG con módulos de valoración y seguimiento de pacientes" width="1600" height="844">
+    </a>
+    <div>
+      <p class="meta">Personal · Salud digital</p>
+      <h3>VIG Clínico para Fisioterapia</h3>
+      <p>El fisioterapeuta puede consultar la historia clínica, completar escalas geriátricas y generar un informe imprimible desde el mismo expediente.</p>
+      <ul class="tags" aria-label="Tecnologías principales"><li>React</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li></ul>
+      <div class="actions">
+        <a href="valoracion-geriatrica.html">Ver ficha →</a>
+        <a href="https://github.com/BryanGrogan24/vig-clinico-fisioterapia">GitHub ↗</a>
+      </div>
+    </div>
+  </article>
+  <article class="showcase">
+    <a class="preview" href="https://github.com/XACP2806/-Proyectos-Proyecto_Estacionamiento_Inteligente">
+      <img src="estacionamiento-real.png" alt="Simulador ParkLab con el mapa del estacionamiento y sus controles" width="1400" height="875" loading="lazy">
+    </a>
+    <div>
+      <p class="meta">Académico · Concurrencia en equipo</p>
+      <h3>Estacionamiento Inteligente</h3>
+      <p>¿Qué ocurre cuando varios vehículos intentan entrar a la vez? El simulador compara cuatro escenarios con y sin sincronización. El mapa y el registro de operaciones permiten seguir cada movimiento.</p>
+      <ul class="tags" aria-label="Tecnologías"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Mutex</li></ul>
+      <div class="actions"><a href="https://github.com/XACP2806/-Proyectos-Proyecto_Estacionamiento_Inteligente">Repositorio del equipo ↗</a></div>
+    </div>
+  </article>
 </section>
-<section id="habilidades" class="profile-section" aria-labelledby="titulo-habilidades">
-<div class="section-head"><h2 id="titulo-habilidades">Habilidades</h2></div><div class="skills-grid"><article class="skill-card"><h3>Bases de Datos &amp; Cloud</h3><p>Modelado relacional, acceso a datos desde Java y formación en ingeniería de datos y arquitectura en AWS.</p><ul class="tags" aria-label="Tecnologías"><li>PostgreSQL 17</li><li>SQL</li><li>JDBC</li><li>HikariCP</li><li>AWS</li></ul><ul class="skill-links"><li><a href="#home-staging">Sistema Home Staging →</a></li><li><a href="#certificaciones">Insignias AWS Academy →</a></li></ul></article><article class="skill-card"><h3>Desarrollo web</h3><p>Formularios, paneles de usuario, autenticación e informes imprimibles.</p><ul class="tags" aria-label="Tecnologías"><li>React</li><li>TypeScript</li><li>Vinext</li><li>Tailwind CSS</li><li>Laravel</li><li>PHP</li><li>Blade</li><li>Supabase</li><li>PostgreSQL</li><li>Cloudflare Pages</li></ul>
-<ul class="skill-links" aria-label="Proyectos de Desarrollo web"><li><a href="valoracion-geriatrica.html">VIG Clínico para Fisioterapia <span aria-hidden="true">→</span></a></li><li><a href="autenticacion-laravel.html">Autenticación con Laravel <span aria-hidden="true">→</span></a></li></ul></article>
-<article class="skill-card"><h3>Videojuegos 2D y 3D</h3><p>Prototipos, controles de conducción, colisiones y mecánicas de plataformas.</p><ul class="tags" aria-label="Tecnologías"><li>Unity</li><li>C#</li></ul>
-<ul class="skill-links" aria-label="Proyectos de Videojuegos 2D y 3D"><li><a href="circuito-arcade.html">Circuito arcade 3D <span aria-hidden="true">→</span></a></li><li><a href="valle-del-ocaso.html">Valle del Ocaso <span aria-hidden="true">→</span></a></li><li><a href="practica-unity.html">Lenguajes de Programación en Unity <span aria-hidden="true">→</span></a></li></ul></article>
-<article class="skill-card"><h3>Desarrollo móvil</h3><p>Pantallas para Android, listados y persistencia local.</p><ul class="tags" aria-label="Tecnologías"><li>Android Studio</li><li>Java</li><li>XML</li><li>SQLite</li></ul>
-<ul class="skill-links" aria-label="Proyectos de Desarrollo móvil"><li><a href="primera-app-android.html">Primera app Android <span aria-hidden="true">→</span></a></li></ul></article>
-<article class="skill-card"><h3>Fundamentos de programación</h3><p>Ejercicios en distintos lenguajes y prácticas de programación lógica.</p><ul class="tags" aria-label="Tecnologías"><li>C++</li><li>Python</li><li>Prolog</li></ul>
-<ul class="skill-links" aria-label="Proyectos de Fundamentos de programación"><li><a href="actividad-cpp-python.html">Actividad de C++ y Python <span aria-hidden="true">→</span></a></li><li><a href="ejercicios-prolog.html">Ejercicios con Prolog <span aria-hidden="true">→</span></a></li></ul></article></div></section>
-<section id="proyectos" class="projects" aria-labelledby="titulo-proyectos"><div class="section-head"><h2 id="titulo-proyectos">Proyectos</h2><p id="resultados" role="status">11 proyectos</p></div>
+<section id="proyectos" class="projects" aria-labelledby="titulo-proyectos"><div class="section-head"><h2 id="titulo-proyectos">Todos los proyectos</h2><p id="resultados" role="status">11 proyectos</p></div>
 <div class="controls" id="controles" hidden><div class="filters" role="group" aria-label="Filtrar por categoría">
 <button type="button" aria-pressed="true" data-filter="Todos">Todos</button><button type="button" aria-pressed="false" data-filter="Personales">Personales</button><button type="button" aria-pressed="false" data-filter="Académicos">Académicos</button><button type="button" aria-pressed="false" data-filter="Prácticas">Prácticas</button>
 </div><label class="search"><span class="sr-only">Buscar proyectos o tecnologías</span><input id="buscar" type="search" placeholder="Buscar proyectos…"></label></div>
@@ -115,6 +143,28 @@
 <div class="card-body"><p class="meta">Prácticas de clase <span>·</span> Fundamentos de programación</p>
 <h3><a href="actividad-cpp-python.html">Actividad de C++ y Python</a></h3><p>Tres ejercicios con versiones en C++ y Python, junto con archivos de práctica sobre compilación.</p><ul class="tags" aria-label="Tecnologías"><li>C++</li><li>Python</li></ul>
 <div class="card-links"><a href="actividad-cpp-python.html" aria-label="Ver ficha de Actividad de C++ y Python">Ver ficha <span aria-hidden="true">→</span></a><a href="https://github.com/BryanGrogan24/Actividad-en-clase-1-" aria-label="Ver código de Actividad de C++ y Python en GitHub">Código <span aria-hidden="true">↗</span></a></div></div></article></div><p id="vacio" class="empty" hidden>No hay proyectos que coincidan con tu búsqueda.</p></section>
+<section id="sobre-mi" class="profile-section about" aria-labelledby="titulo-sobre-mi">
+<h2 id="titulo-sobre-mi">Sobre mí</h2><div class="about-copy">
+<p class="focus">Desarrollo de software, bases de datos relacionales, soluciones cloud (AWS) y aplicaciones multiplataforma.</p>
+<p>Soy Bryan Joseph Grogan Fuentes, estudiante de quinto semestre de Ingeniería en Computación en la Universidad de Especialidades Espíritu Santo (UEES), en Guayaquil, Ecuador, enfocado en el desarrollo de software, diseño de bases de datos relacionales y soluciones en la nube. Cuento con formación certificada por AWS Academy en <strong>Data Engineering</strong> y <strong>Cloud Architecting</strong>, además de nivel de inglés B2.</p>
+<p>Mi experiencia abarca desde el desarrollo de aplicaciones de escritorio en Java y arquitecturas con PostgreSQL (normalización, triggers, transacciones y cargas automatizadas de datos) hasta aplicaciones web clínicas, apps móviles en Android y prototipos interactivos en Unity con C#. Me interesa aportar en equipos de desarrollo, datos o innovación tecnológica donde pueda resolver problemas reales con código limpio y bien documentado.</p>
+<p>Trabajo con Java, PostgreSQL y SQL, Python y C++. Uso Git y GitHub para gestionar cambios y colaborar. Mi nivel de inglés es B2 (intermedio alto).</p></div></section>
+<section id="certificaciones" class="profile-section" aria-labelledby="titulo-certificaciones">
+  <div class="section-head"><h2 id="titulo-certificaciones">Certificaciones</h2></div>
+  <div class="skills-grid">
+    <article class="skill-card"><p class="meta">AWS Academy Graduate · 40 horas</p><h3>Data Engineering</h3><p><a href="https://www.credly.com/go/xjCKFjnz">Ver insignia de Data Engineering en Credly ↗</a></p></article>
+    <article class="skill-card"><p class="meta">AWS Academy Graduate · 60 horas</p><h3>Cloud Architecting</h3><p><a href="https://www.credly.com/go/IDtbsB5P">Ver insignia de Cloud Architecting en Credly ↗</a></p></article>
+  </div>
+</section>
+<section id="habilidades" class="profile-section" aria-labelledby="titulo-habilidades">
+<div class="section-head"><h2 id="titulo-habilidades">Habilidades</h2></div><div class="skills-grid"><article class="skill-card"><h3>Bases de Datos &amp; Cloud</h3><p>Modelado relacional, acceso a datos desde Java y formación en ingeniería de datos y arquitectura en AWS.</p><ul class="tags" aria-label="Tecnologías"><li>PostgreSQL 17</li><li>SQL</li><li>JDBC</li><li>HikariCP</li><li>AWS</li></ul><ul class="skill-links"><li><a href="#home-staging">Sistema Home Staging →</a></li><li><a href="#certificaciones">Insignias AWS Academy →</a></li></ul></article><article class="skill-card"><h3>Desarrollo web</h3><p>Formularios, paneles de usuario, autenticación e informes imprimibles.</p><ul class="tags" aria-label="Tecnologías"><li>React</li><li>TypeScript</li><li>Vinext</li><li>Tailwind CSS</li><li>Laravel</li><li>PHP</li><li>Blade</li><li>Supabase</li><li>PostgreSQL</li><li>Cloudflare Pages</li></ul>
+<ul class="skill-links" aria-label="Proyectos de Desarrollo web"><li><a href="valoracion-geriatrica.html">VIG Clínico para Fisioterapia <span aria-hidden="true">→</span></a></li><li><a href="autenticacion-laravel.html">Autenticación con Laravel <span aria-hidden="true">→</span></a></li></ul></article>
+<article class="skill-card"><h3>Videojuegos 2D y 3D</h3><p>Prototipos, controles de conducción, colisiones y mecánicas de plataformas.</p><ul class="tags" aria-label="Tecnologías"><li>Unity</li><li>C#</li></ul>
+<ul class="skill-links" aria-label="Proyectos de Videojuegos 2D y 3D"><li><a href="circuito-arcade.html">Circuito arcade 3D <span aria-hidden="true">→</span></a></li><li><a href="valle-del-ocaso.html">Valle del Ocaso <span aria-hidden="true">→</span></a></li><li><a href="practica-unity.html">Lenguajes de Programación en Unity <span aria-hidden="true">→</span></a></li></ul></article>
+<article class="skill-card"><h3>Desarrollo móvil</h3><p>Pantallas para Android, listados y persistencia local.</p><ul class="tags" aria-label="Tecnologías"><li>Android Studio</li><li>Java</li><li>XML</li><li>SQLite</li></ul>
+<ul class="skill-links" aria-label="Proyectos de Desarrollo móvil"><li><a href="primera-app-android.html">Primera app Android <span aria-hidden="true">→</span></a></li></ul></article>
+<article class="skill-card"><h3>Fundamentos de programación</h3><p>Ejercicios en distintos lenguajes y prácticas de programación lógica.</p><ul class="tags" aria-label="Tecnologías"><li>C++</li><li>Python</li><li>Prolog</li></ul>
+<ul class="skill-links" aria-label="Proyectos de Fundamentos de programación"><li><a href="actividad-cpp-python.html">Actividad de C++ y Python <span aria-hidden="true">→</span></a></li><li><a href="ejercicios-prolog.html">Ejercicios con Prolog <span aria-hidden="true">→</span></a></li></ul></article></div></section>
 <section id="contacto" class="profile-section contact-section" aria-labelledby="titulo-contacto"><div class="contact-panel">
 <div><h2 id="titulo-contacto">Contacto</h2><p>Si quieres conversar sobre un proyecto o proponer una colaboración, puedes escribirme por correo o en GitHub.</p></div>
 <div class="contact-actions"><div class="actions"><a class="button" href="mailto:bryan.grogan06@gmail.com">Enviar correo</a><a href="https://www.linkedin.com/search/results/people/?keywords=Bryan%20Grogan%20Fuentes">Buscar en LinkedIn ↗</a></div><p><a href="mailto:bryan.grogan06@gmail.com">bryan.grogan06@gmail.com</a></p><a class="button" href="https://github.com/BryanGrogan24/bryangrogan24.github.io/issues/new?title=Contacto%20desde%20el%20portafolio" aria-describedby="contacto-nota">Escribirme en GitHub <span aria-hidden="true">↗</span></a>
