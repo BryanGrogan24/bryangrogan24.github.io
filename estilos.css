@@ -67,11 +67,6 @@ p { margin: .7rem 0; }
 .tags li { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: .3rem; padding: .23rem .45rem; font: 500 .72rem/1.45 var(--mono); }
 .skill-links, .card-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; border-top: 1px solid var(--line); padding-top: .7rem; margin: .85rem 0 0; font-size: .87rem; }
 .visibility, .empty { color: var(--muted); }
-.contact-panel { background: var(--tint); border: 1px solid var(--line); border-radius: .55rem; padding: clamp(1.15rem, 4vw, 2rem); }
-.contact-actions .actions { align-items: center; }
-.contact-actions a { overflow-wrap: anywhere; }
-.contact-actions p { font-size: .9rem; }
-.contact-actions > .button { margin-top: .3rem; }
 footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted); font-size: .875rem; }
 .detail { padding-block: 2rem 3rem; }
 .detail-grid { margin-block: 1.5rem 2rem; }
@@ -89,7 +84,6 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
 @media (min-width: 60rem) {
 
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .contact-panel { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; }
 }
 
 /* Azul noche y verde menta. */
@@ -244,6 +238,13 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
 .portfolio .about-copy .focus { font-size: 1.2rem; color: var(--ink); }
 .portfolio .contact-panel { display: block; text-align: center; margin: auto; max-width: 44rem; background: none; border: none; }
 .contact-panel .actions { justify-content: center; margin-top: 1.5rem; }
+.contact-panel .button { justify-content: center; min-width: 9rem; }
+.contact-panel i { font-size: 1.35rem; }
+.contact-panel p { overflow-wrap: anywhere; }
+@media (max-width: 36rem) {
+  .contact-panel .actions { flex-direction: column; }
+  .contact-panel .button { width: min(100%, 17rem); }
+}
 @media (min-width: 42rem) {
   .portfolio .nav { justify-content: space-between; padding-block: 1.2rem; }
   .portfolio .nav nav a:last-child { border: 1px solid; padding-inline: 1rem; border-radius: .35rem; }
