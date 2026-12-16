@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV - Bryan Grogan Fuentes</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #303134; color: white; font: 1rem system-ui, sans-serif; display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .7rem 3vw; background: #242629; border-bottom: 2px solid #ffba86; }
+    a { color: #ffba86; text-decoration: none; padding: .6rem .85rem; border: 1px solid currentColor; border-radius: .4rem; font-weight: 600; }
+    a:hover, a:focus-visible, .download { background: #ffba86; color: #242629; }
+    .download:hover { background: #ffd1ad; }
+    h1 { font: 600 clamp(.85rem, 1.5vw, 1.1rem) monospace; margin: 0; }
+    object { flex: 1; width: 100%; min-height: 0; }
+    p { text-align: center; margin: 3rem auto; }
+    @media (max-width: 36rem) {
+      header { flex-wrap: wrap; font-size: .9rem; }
+      h1 { order: 1; width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../">← Volver</a>
+    <h1>CV_Bryan_Grogan.pdf</h1>
+    <a class="download" href="CV_Bryan_Grogan.pdf" download>Descargar ↓</a>
+  </header>
+  <object data="CV_Bryan_Grogan.pdf#view=Fit" type="application/pdf" aria-label="Currículum de Bryan Grogan Fuentes">
+    <p><a href="CV_Bryan_Grogan.pdf">Abrir PDF</a></p>
+  </object>
+</body>
+</html>
