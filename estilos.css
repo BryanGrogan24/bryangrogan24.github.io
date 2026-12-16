@@ -173,7 +173,8 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
 .brand span, .hero h1 span, .showcase .meta, .portfolio .nav nav a:hover { color: var(--accent); }
 .portfolio .nav nav { gap: clamp(.5rem, 2.5vw, 2rem); font-size: clamp(.7rem, 3vw, .95rem); }
 .portfolio .nav nav a { padding-block: .4rem; }
-.portfolio .nav nav a:last-child { color: var(--accent); }
+.nav-actions { display: inline-flex; align-items: center; justify-content: center; gap: inherit; white-space: nowrap; }
+.portfolio .nav nav .nav-cv { color: var(--accent); }
 .portfolio section[id] { scroll-margin-top: 7rem; padding-block: clamp(3rem, 7vw, 6rem); }
 #contenido { scroll-margin-top: 7rem; }
 .hero {
@@ -247,7 +248,7 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
 }
 @media (min-width: 42rem) {
   .portfolio .nav { justify-content: space-between; padding-block: 1.2rem; }
-  .portfolio .nav nav a:last-child { border: 1px solid; padding-inline: 1rem; border-radius: .35rem; }
+  .portfolio .nav nav .nav-cv { border: 1px solid; padding-inline: 1rem; border-radius: .35rem; }
 }
 @media (min-width: 56rem) {
   .showcase { grid-template-columns: 3fr 2fr; gap: clamp(2rem, 4vw, 4rem); }
@@ -353,17 +354,22 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
 .carousel img[src="entre-dos-mundos.png"] { object-fit: contain; background: #080b20; }
 
 #artemis-4 .project-media { object-fit: contain; background: white; }
-@media (max-width: 55rem) {
+@media (max-width: 62rem) {
   .portfolio .nav { justify-content: center; padding-block: .55rem; gap: .3rem; }
   .portfolio .nav nav { width: 100%; justify-content: center; align-items: center; }
   .portfolio section[id], #contenido { scroll-margin-top: 9rem; }
 }
-@media (max-width: 41.99rem) {
+@media (max-width: 49rem) {
   .portfolio .nav nav {
     display: grid;
-    grid-template-columns: 1fr 1fr 1.45fr;
+    grid-template-columns: 1fr 1fr 1.65fr;
     text-align: center;
     gap: 0 .25rem;
     font-size: clamp(.72rem, 3.4vw, .9rem);
   }
+}
+
+@media (max-width: 49rem) {
+  .portfolio .nav nav .nav-cv { border: 1px solid; padding: .2rem .35rem; border-radius: .35rem; }
+  .nav-actions { gap: .45rem; }
 }
