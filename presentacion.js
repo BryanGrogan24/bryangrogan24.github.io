@@ -4,11 +4,11 @@ const pause = line.querySelector('.pause');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const phrases = [
   phrase.textContent,
-  'Diseño bases de datos.',
-  'Creo aplicaciones web.',
-  'Programo en Java.',
-  'Desarrollo apps Android.',
-  'Creo juegos en Unity.'
+  'Diseño de bases de datos',
+  'Desarrollo web',
+  'Programación en Java',
+  'Desarrollo en Android',
+  'Videojuegos en Unity'
 ];
 
 let index = 0;
