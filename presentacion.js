@@ -50,3 +50,39 @@ function applyMotionPreference() {
 pause.addEventListener('click', () => setPlaying(!line.classList.contains('is-playing')));
 reducedMotion.addEventListener('change', applyMotionPreference);
 applyMotionPreference();
+
+const header = document.querySelector('.site-header');
+const toggle = header.querySelector('.menu-toggle');
+const navigation = header.querySelector('#main-nav');
+const mobile = matchMedia('(max-width: 49rem)');
+const cv = navigation.querySelector('.nav-cv');
+const cvHome = cv.parentElement;
+
+function closeMenu() {
+  toggle.setAttribute('aria-expanded', 'false');
+}
+
+function syncNavigation() {
+  closeMenu();
+  toggle.hidden = !mobile.matches;
+  if (mobile.matches) toggle.before(cv);
+  else cvHome.append(cv);
+}
+
+toggle.addEventListener('click', () => {
+  toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+});
+document.addEventListener('click', event => {
+  if (!toggle.contains(event.target)) closeMenu();
+});
+document.addEventListener('focusin', event => {
+  if (!header.contains(event.target)) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    toggle.focus();
+  }
+});
+mobile.addEventListener('change', syncNavigation);
+syncNavigation();
