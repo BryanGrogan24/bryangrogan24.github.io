@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portafolio de Bryan Grogan: desarrollo de software, bases de datos, soluciones en la nube (AWS), web, móvil y Unity."><title>Bryan Grogan | Portafolio</title><link rel="stylesheet" href="estilos.css?v=mobile-2">
+<meta name="description" content="Portafolio de Bryan Grogan: desarrollo de software, bases de datos, soluciones en la nube (AWS), web, móvil y Unity."><title>Bryan Grogan | Portafolio</title><link rel="stylesheet" href="estilos.css?v=terminal-1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
-<script type="module" src="presentacion.js?v=mobile-2"></script>
+<script type="module" src="presentacion.js?v=terminal-1"></script>
 </head>
 <body class="portfolio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -25,7 +25,8 @@
 </header>
 <main id="contenido">
   <section class="hero" aria-labelledby="titulo">
-    <div class="shell">
+    <div class="shell hero-layout">
+      <div class="hero-copy">
       <p class="greeting">Hola, soy</p>
       <h1 id="titulo">Bryan Grogan<span>.</span></h1>
       <div class="type-line">
@@ -40,6 +41,19 @@
         <a href="https://github.com/BryanGrogan24">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/bryan-grogan-fuentes-505a68431/">LinkedIn ↗</a>
       </div>
+      </div>
+      <aside class="terminal" aria-label="Terminal interactiva del portafolio" hidden>
+        <div class="term-bar"><span aria-hidden="true">● ● ●</span>bryan@portfolio ~</div>
+        <div class="term-log" role="log" aria-label="Historial de la terminal" tabindex="0"></div>
+        <form class="term-form">
+          <label for="command"><span aria-hidden="true">❯</span><span class="sr-only">Comando de la terminal</span></label>
+          <input id="command" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Escribe un comando" enterkeyhint="send">
+          <button aria-label="Ejecutar comando">↵</button>
+        </form>
+        <div class="term-shortcuts" aria-label="Comandos rápidos">
+          <button>help</button><button>skills</button><button>projects</button><button>clear</button>
+        </div>
+      </aside>
     </div>
   </section>
 <div class="shell">

@@ -86,3 +86,56 @@ document.addEventListener('keydown', event => {
 });
 mobile.addEventListener('change', syncNavigation);
 syncNavigation();
+const terminal = document.querySelector('.terminal');
+const log = terminal.querySelector('.term-log');
+const field = terminal.querySelector('input');
+const commands = {
+  whoami: ['Bryan Joseph Grogan Fuentes\nUEES · Ingeniería en Computación', 'sobre-mi'],
+  stack: ['Java · Python · C++ · TypeScript\nPostgreSQL · Supabase · AWS'],
+  skills: ['Lenguajes, frameworks y herramientas', 'habilidades'],
+  projects: [Array.from(document.querySelectorAll('#destacados h3'), h => h.textContent).join('\n'), 'proyectos', 'Ver todos los proyectos'],
+  contact: ['bryan.grogan06@gmail.com', 'contacto'],
+  cv: ['Currículum de Bryan Grogan', 'cv', 'Ver CV ↗'],
+  help: ['whoami · perfil\nstack · tecnologías principales\nskills · habilidades\nprojects · proyectos\ncontact · contacto\ncv · currículum\nclear · limpiar terminal']
+};
+
+function runCommand(value) {
+  const name = value.trim().toLowerCase();
+  if (!name) return;
+  if (name === 'clear') {
+    log.replaceChildren();
+    return;
+  }
+  const [answer, target, label] = Object.hasOwn(commands, name)
+    ? commands[name] : ['Comando desconocido. Prueba help.'];
+  const entry = document.createElement('div');
+  const prompt = document.createElement('strong');
+  prompt.textContent = name;
+  entry.append(prompt, answer);
+  if (target) {
+    const link = document.createElement('a');
+    link.textContent = label || 'Ver sección ↓';
+    if (target === 'cv') {
+      link.href = cv.href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+    } else link.href = '#' + target;
+    entry.append(link);
+  }
+  log.append(entry);
+  if (log.childElementCount > 30) log.firstElementChild.remove();
+  log.scrollTop = log.scrollHeight;
+}
+
+terminal.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  runCommand(field.value);
+  field.value = '';
+  field.focus();
+});
+terminal.querySelectorAll('.term-shortcuts button').forEach(button => {
+  button.addEventListener('click', () => runCommand(button.textContent));
+});
+terminal.hidden = false;
+runCommand('whoami');
+runCommand('stack');
