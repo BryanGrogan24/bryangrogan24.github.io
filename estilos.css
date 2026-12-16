@@ -351,3 +351,19 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
 }
 .dw-cover strong { color: var(--ink); font-size: clamp(1.6rem, 5vw, 2.5rem); }
 .carousel img[src="entre-dos-mundos.png"] { object-fit: contain; background: #080b20; }
+
+#artemis-4 .project-media { object-fit: contain; background: white; }
+@media (max-width: 55rem) {
+  .portfolio .nav { justify-content: center; padding-block: .55rem; gap: .3rem; }
+  .portfolio .nav nav { width: 100%; justify-content: center; align-items: center; }
+  .portfolio section[id], #contenido { scroll-margin-top: 9rem; }
+}
+@media (max-width: 41.99rem) {
+  .portfolio .nav nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.45fr;
+    text-align: center;
+    gap: 0 .25rem;
+    font-size: clamp(.72rem, 3.4vw, .9rem);
+  }
+}
