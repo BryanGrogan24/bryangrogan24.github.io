@@ -4,4 +4,4 @@
 
 | Proyecto | Estado | Acceso |
 |---|---|---|
-| [Wellhub DW](wellhub-dw/README.md) | Completado | [Ficha en el portafolio](https://bryangrogan24.github.io/#wellhub-dw) · Repositorio privado |
+| [Wellhub DW](wellhub-dw/README.md) | Completado | [Repositorio público de entrega](https://github.com/AlexGamerylo/wellhub-dw-entrega) |
